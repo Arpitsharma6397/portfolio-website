@@ -16,69 +16,90 @@ let charIndex = 0;
 const typingElement =
 document.querySelector(".hero-left h2");
 
-function typeText() {
+function typeText(){
 
-  if (!typingElement) return;
+if(!typingElement) return;
 
-  if (charIndex < roles[roleIndex].length) {
+if(charIndex < roles[roleIndex].length){
 
-    typingElement.textContent +=
-      roles[roleIndex].charAt(charIndex);
+typingElement.textContent +=
+roles[roleIndex].charAt(charIndex);
 
-    charIndex++;
+charIndex++;
 
-    setTimeout(typeText, 100);
+setTimeout(typeText,100);
 
-  } else {
+}
+else{
 
-    setTimeout(deleteText, 1500);
-
-  }
+setTimeout(deleteText,1500);
 
 }
 
-function deleteText() {
+}
 
-  if (charIndex > 0) {
+function deleteText(){
 
-    typingElement.textContent =
-      roles[roleIndex].substring(
-        0,
-        charIndex - 1
-      );
+if(charIndex > 0){
 
-    charIndex--;
+typingElement.textContent =
+roles[roleIndex].substring(
+0,
+charIndex - 1
+);
 
-    setTimeout(deleteText, 50);
+charIndex--;
 
-  } else {
+setTimeout(deleteText,50);
 
-    roleIndex++;
+}
+else{
 
-    if (roleIndex >= roles.length) {
-      roleIndex = 0;
-    }
+roleIndex++;
 
-    setTimeout(typeText, 300);
+if(roleIndex >= roles.length){
 
-  }
+roleIndex = 0;
 
 }
 
-window.addEventListener("load", () => {
+setTimeout(typeText,300);
 
-  if (typingElement) {
+}
 
-    typingElement.textContent = "";
+}
 
-    typeText();
+// ==========================
+// PAGE LOAD
+// ==========================
 
-  }
+window.addEventListener("load",()=>{
+
+if(typingElement){
+
+typingElement.textContent="";
+
+typeText();
+
+}
+
+const loader =
+document.getElementById("loader");
+
+if(loader){
+
+setTimeout(()=>{
+
+loader.style.display="none";
+
+},1200);
+
+}
 
 });
 
 // ==========================
-// SCROLL TO TOP BUTTON
+// SCROLL TOP BUTTON
 // ==========================
 
 const scrollBtn =
@@ -87,45 +108,46 @@ document.createElement("button");
 scrollBtn.innerHTML = "↑";
 
 scrollBtn.classList.add(
-  "scroll-top"
+"scroll-top"
 );
 
 document.body.appendChild(
-  scrollBtn
+scrollBtn
 );
 
 window.addEventListener(
-  "scroll",
-  () => {
+"scroll",
+()=>{
 
-    if (window.scrollY > 400) {
+if(window.scrollY > 400){
 
-      scrollBtn.style.display =
-        "block";
+scrollBtn.style.display=
+"block";
 
-    } else {
+}
+else{
 
-      scrollBtn.style.display =
-        "none";
+scrollBtn.style.display=
+"none";
 
-    }
+}
 
-  }
+}
 );
 
 scrollBtn.addEventListener(
-  "click",
-  () => {
+"click",
+()=>{
 
-    window.scrollTo({
+window.scrollTo({
 
-      top: 0,
+top:0,
 
-      behavior: "smooth"
+behavior:"smooth"
 
-    });
+});
 
-  }
+}
 );
 
 // ==========================
@@ -134,21 +156,33 @@ scrollBtn.addEventListener(
 
 const galleryImages =
 document.querySelectorAll(
-  ".gallery img"
+".gallery img"
 );
 
-galleryImages.forEach(img => {
+galleryImages.forEach(img=>{
 
-  img.addEventListener(
-    "click",
-    () => {
+img.addEventListener(
+"click",
+()=>{
 
-      img.classList.toggle(
-        "zoomed"
-      );
+galleryImages.forEach(i=>{
 
-    }
-  );
+if(i!==img){
+
+i.classList.remove(
+"zoomed"
+);
+
+}
+
+});
+
+img.classList.toggle(
+"zoomed"
+);
+
+}
+);
 
 });
 
@@ -157,24 +191,111 @@ galleryImages.forEach(img => {
 // ==========================
 
 const navLinks =
-document.querySelectorAll("nav a");
+document.querySelectorAll(
+"nav a"
+);
 
 const currentPage =
 window.location.pathname
 .split("/")
 .pop();
 
-navLinks.forEach(link => {
+navLinks.forEach(link=>{
 
-  const linkPage =
-  link.getAttribute("href");
+const linkPage =
+link.getAttribute("href");
 
-  if(linkPage === currentPage){
+if(linkPage===currentPage){
 
-    link.classList.add(
-      "active"
-    );
+link.classList.add(
+"active"
+);
 
-  }
+}
 
 });
+
+// ==========================
+// COUNTER ANIMATION
+// ==========================
+
+const counters =
+document.querySelectorAll(
+".counter"
+);
+
+counters.forEach(counter=>{
+
+const updateCounter=()=>{
+
+const target=
++counter.getAttribute(
+"data-target"
+);
+
+const count=
++counter.innerText;
+
+const increment=
+target/80;
+
+if(count < target){
+
+counter.innerText=
+Math.ceil(
+count + increment
+);
+
+setTimeout(
+updateCounter,
+20
+);
+
+}
+else{
+
+counter.innerText=
+target;
+
+}
+
+};
+
+updateCounter();
+
+});
+
+// ==========================
+// DARK MODE
+// ==========================
+
+const themeBtn =
+document.getElementById(
+"themeToggle"
+);
+
+themeBtn?.addEventListener(
+"click",
+()=>{
+
+document.body.classList.toggle(
+"light-mode"
+);
+
+if(
+document.body.classList.contains(
+"light-mode"
+)
+){
+
+themeBtn.innerHTML="☀️";
+
+}
+else{
+
+themeBtn.innerHTML="🌙";
+
+}
+
+}
+);
